@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Carta para Joselin</title>
+  <meta name="description" content="Carta animada con sobre, música, contador en fuego, tulipán y efecto máquina de escribir." />
+  <meta name="theme-color" content="#170711" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+
+  <!-- Botón para reproducir o pausar el audio de fondo. El texto cambia con JavaScript -->
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Reproducir o pausar audio">
+    ♪ Escuchar audio
+  </button>
+
+  <!-- Elemento de audio para la música de fondo. Se reproduce en bucle -->
+  <audio id="bgMusic" src="assets/musica_fondo.mpeg" preload="auto" loop></audio>
+
+  <section class="hero" id="inicio">
+    <div class="hero-card">
+      <div class="glow-heart" aria-hidden="true"></div>
+
+      <p class="hero-date">17 de junio de 2026</p>
+      <h1>Para Joselin</h1>
+
+      <div class="countdown-panel">
+        <p class="countdown-phrase">
+          Cada segundo que pasa me acerca al final de esta espera, pero nunca borrará lo que siento por ti. ❤️
+        </p>
+
+        <div class="countdown fire-active" id="countdown" data-end="2027-06-11T04:44:56Z">
+          <div class="time-box">
+            <span class="time-number">--</span>
+            <span class="time-label">Días</span>
+          </div>
+          <div class="time-box">
+            <span class="time-number">--</span>
+            <span class="time-label">Horas</span>
+          </div>
+          <div class="time-box">
+            <span class="time-number">--</span>
+            <span class="time-label">Minutos</span>
+          </div>
+          <div class="time-box">
+            <span class="time-number">--</span>
+            <span class="time-label">Segundos</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="envelope-stage" aria-label="Sobre animado">
+        <div class="envelope" id="envelope">
+          <div class="envelope-letter">
+            <span>Joselin</span>
+          </div>
+          <div class="env-back"></div>
+          <div class="env-left"></div>
+          <div class="env-right"></div>
+          <div class="env-bottom"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal">❤</div>
+        </div>
+      </div>
+
+      <button class="main-button" id="openEnvelopeBtn" type="button">
+        Abrir sobre 💌
+      </button>
+
+      <p class="hint">Toca el sobre para abrir la carta</p>
+    </div>
+  </section>
+
+  <section class="letter-section" id="carta">
+    <article class="letter-paper">
+      <div class="letter-inner">
+        <header class="letter-header">
+          <p class="letter-date">17 de junio de 2026</p>
+          <h2>Querida Joselin:</h2>
+          <div class="line-deco"></div>
+        </header>
+
+        <div class="letter-layout">
+          <div class="letter-text-card">
+            <div class="typewriter-controls">
+              <button id="showFullLetter" type="button">Mostrar completa</button>
+            </div>
+
+            <div class="letter-text typewriter-text" id="typewriterText">
+              <p class="placeholder-line">Abriendo carta...</p>
+            </div>
+
+            <div class="signature-block">
+              <p>Con cariño,</p>
+              <p class="signature">Emanuel</p>
+            </div>
+          </div>
+
+          <aside class="letter-side">
+            <figure class="memory-photo elegant-frame">
+              <div class="photo-ribbon">Nuestro recuerdo</div>
+              <img src="assets/foto-joselin.png" alt="Foto especial de ustedes" />
+              <figcaption>Había un motivo más enorme de lo que veían mis ojos.</figcaption>
+            </figure>
+
+            <div class="tulip-area tulip-3d-area">
+              <h3>Tulipán</h3>
+              <div class="tulip-scene tulip-scene-3d" id="tulipScene">
+                <svg class="tulip-svg" viewBox="0 0 280 400" aria-label="Tulipán decorativo elegante en 3D">
+                  <defs>
+                    <linearGradient id="vaseGlass" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.9)"/>
+                      <stop offset="55%" stop-color="rgba(234,245,255,0.55)"/>
+                      <stop offset="100%" stop-color="rgba(183,216,236,0.35)"/>
+                    </linearGradient>
+                    <linearGradient id="vaseWater" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="rgba(148, 214, 231, 0.55)"/>
+                      <stop offset="100%" stop-color="rgba(96, 168, 194, 0.75)"/>
+                    </linearGradient>
+                    <linearGradient id="stem3d" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#84df86"/>
+                      <stop offset="55%" stop-color="#49af61"/>
+                      <stop offset="100%" stop-color="#28794a"/>
+                    </linearGradient>
+                    <linearGradient id="leaf3d" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#a5ef99"/>
+                      <stop offset="45%" stop-color="#63c76a"/>
+                      <stop offset="100%" stop-color="#2a8a4e"/>
+                    </linearGradient>
+                    <linearGradient id="petalMain3d" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffd4e4"/>
+                      <stop offset="35%" stop-color="#ff8fbd"/>
+                      <stop offset="70%" stop-color="#ef4f8f"/>
+                      <stop offset="100%" stop-color="#b91f5c"/>
+                    </linearGradient>
+                    <linearGradient id="petalDeep3d" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffbfd5"/>
+                      <stop offset="100%" stop-color="#de3a7d"/>
+                    </linearGradient>
+                    <linearGradient id="petalCenter3d" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffe6ef"/>
+                      <stop offset="100%" stop-color="#ffb4d0"/>
+                    </linearGradient>
+                    <radialGradient id="glow3d" cx="50%" cy="34%" r="50%">
+                      <stop offset="0%" stop-color="rgba(255, 198, 221, 0.75)"/>
+                      <stop offset="60%" stop-color="rgba(255, 198, 221, 0.22)"/>
+                      <stop offset="100%" stop-color="rgba(255, 198, 221, 0)"/>
+                    </radialGradient>
+                    <filter id="softShadow3d" x="-50%" y="-50%" width="200%" height="200%">
+                      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="rgba(147,46,90,0.24)"/>
+                    </filter>
+                    <filter id="glassShine" x="-50%" y="-50%" width="200%" height="200%">
+                      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="rgba(110,120,130,0.12)"/>
+                    </filter>
+                  </defs>
+
+                  <ellipse cx="140" cy="360" rx="60" ry="12" fill="rgba(80, 60, 70, 0.12)" />
+                  <circle cx="140" cy="118" r="74" fill="url(#glow3d)" opacity="0.85"/>
+
+                  <g filter="url(#softShadow3d)">
+                    <path d="M140 306 C137 274, 138 219, 140 138" fill="none" stroke="url(#stem3d)" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M139 236 C98 212, 75 189, 58 152 C97 158, 122 183, 139 221" fill="url(#leaf3d)"/>
+                    <path d="M142 210 C183 191, 206 165, 222 129 C187 137, 161 161, 142 197" fill="url(#leaf3d)"/>
+
+                    <path d="M91 126 C92 89, 106 61, 134 43 C134 73, 129 101, 121 129 C108 136, 98 135, 91 126 Z" fill="url(#petalDeep3d)"/>
+                    <path d="M189 126 C188 89, 174 61, 146 43 C146 73, 151 101, 159 129 C172 136, 182 135, 189 126 Z" fill="url(#petalDeep3d)"/>
+                    <path d="M104 132 C107 86, 120 53, 140 28 C160 53, 173 86, 176 132 C165 145, 153 152, 140 152 C127 152, 115 145, 104 132 Z" fill="url(#petalMain3d)"/>
+                    <path d="M123 130 C127 104, 132 84, 140 67 C148 84, 153 104, 157 130 C151 135, 146 137, 140 137 C134 137, 129 135, 123 130 Z" fill="url(#petalCenter3d)" opacity="0.95"/>
+                    <path d="M111 128 C121 121, 131 119, 140 119 C149 119, 159 121, 169 128" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M117 80 C126 63, 133 51, 140 40" fill="none" stroke="rgba(255,255,255,0.30)" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+
+                  <g filter="url(#glassShine)">
+                    <path d="M102 308 C104 338, 111 348, 118 354 C128 360, 152 360, 162 354 C169 348, 176 338, 178 308 Z" fill="url(#vaseGlass)" stroke="rgba(195,215,230,0.65)" stroke-width="2"/>
+                    <path d="M109 309 C111 329, 118 338, 124 343 C133 347, 147 347, 156 343 C162 338, 169 329, 171 309 Z" fill="url(#vaseWater)" opacity="0.72"/>
+                    <path d="M109 308 C110 317, 110 326, 109 334" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M122 308 C123 322, 122 336, 121 347" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="140" cy="307" rx="39" ry="6" fill="rgba(255,255,255,0.32)"/>
+                  </g>
+                </svg>
+
+                <div class="petal petal-1"></div>
+                <div class="petal petal-2"></div>
+                <div class="petal petal-3"></div>
+                <div class="petal petal-4"></div>
+                <div class="petal petal-5"></div>
+                <div class="petal petal-6"></div>
+                <div class="petal petal-7"></div>
+                <div class="petal petal-8"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="letter-footer">
+          <a href="#inicio" class="secondary-button">Volver al inicio</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
